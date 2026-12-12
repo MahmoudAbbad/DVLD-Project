@@ -45,11 +45,11 @@
             showDetailsToolStripMenuItem = new ToolStripMenuItem();
             contextMenuStrip1 = new ContextMenuStrip(components);
             deleteToolStripMenuItem = new ToolStripMenuItem();
+            ChangePasswordToolStripMenuItem1 = new ToolStripMenuItem();
             dvgListAllUsers = new DataGridView();
             label1 = new Label();
             pictureBox1 = new PictureBox();
             cbActiveFilter = new ComboBox();
-            ChangePasswordToolStripMenuItem1 = new ToolStripMenuItem();
             contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dvgListAllUsers).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -150,6 +150,7 @@
             editToolStripMenuItem.Name = "editToolStripMenuItem";
             editToolStripMenuItem.Size = new Size(217, 46);
             editToolStripMenuItem.Text = "Edit";
+            editToolStripMenuItem.Click += editToolStripMenuItem_Click;
             // 
             // addNewPersonToolStripMenuItem
             // 
@@ -157,7 +158,8 @@
             addNewPersonToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             addNewPersonToolStripMenuItem.Name = "addNewPersonToolStripMenuItem";
             addNewPersonToolStripMenuItem.Size = new Size(217, 46);
-            addNewPersonToolStripMenuItem.Text = "Add New Person";
+            addNewPersonToolStripMenuItem.Text = "Add New User";
+            addNewPersonToolStripMenuItem.Click += addNewPersonToolStripMenuItem_Click;
             // 
             // showDetailsToolStripMenuItem
             // 
@@ -183,6 +185,15 @@
             deleteToolStripMenuItem.Size = new Size(217, 46);
             deleteToolStripMenuItem.Text = "Delete";
             deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
+            // 
+            // ChangePasswordToolStripMenuItem1
+            // 
+            ChangePasswordToolStripMenuItem1.Image = (Image)resources.GetObject("ChangePasswordToolStripMenuItem1.Image");
+            ChangePasswordToolStripMenuItem1.ImageScaling = ToolStripItemImageScaling.None;
+            ChangePasswordToolStripMenuItem1.Name = "ChangePasswordToolStripMenuItem1";
+            ChangePasswordToolStripMenuItem1.Size = new Size(217, 46);
+            ChangePasswordToolStripMenuItem1.Text = "Change Password";
+            ChangePasswordToolStripMenuItem1.Click += ChangePasswordToolStripMenuItem1_Click;
             // 
             // dvgListAllUsers
             // 
@@ -243,15 +254,6 @@
             cbActiveFilter.Visible = false;
             cbActiveFilter.SelectedIndexChanged += cbActiveFilter_SelectedIndexChanged;
             // 
-            // ChangePasswordToolStripMenuItem1
-            // 
-            ChangePasswordToolStripMenuItem1.Image = (Image)resources.GetObject("ChangePasswordToolStripMenuItem1.Image");
-            ChangePasswordToolStripMenuItem1.ImageScaling = ToolStripItemImageScaling.None;
-            ChangePasswordToolStripMenuItem1.Name = "ChangePasswordToolStripMenuItem1";
-            ChangePasswordToolStripMenuItem1.Size = new Size(217, 46);
-            ChangePasswordToolStripMenuItem1.Text = "Change Password";
-            ChangePasswordToolStripMenuItem1.Click += ChangePasswordToolStripMenuItem1_Click;
-            // 
             // frmUsers
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -269,6 +271,7 @@
             Controls.Add(dvgListAllUsers);
             Controls.Add(pictureBox1);
             Name = "frmUsers";
+            ShowIcon = false;
             Text = "All Users";
             Load += frmUsers_Load;
             contextMenuStrip1.ResumeLayout(false);

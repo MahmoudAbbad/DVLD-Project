@@ -35,7 +35,7 @@ namespace DVLDPresentationLayer.User_Controls
             pbPersonImage.Image = Image.FromFile(@"M:\Icons\Icons\Male.png");
         }
 
-        public void LoadPersonInfoByPersonId(int personId)
+        public bool LoadPersonInfoByPersonId(int personId)
         {
             _PersonId = personId;
 
@@ -43,7 +43,7 @@ namespace DVLDPresentationLayer.User_Controls
             {
                 MessageBox.Show("Invalid Person ID.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 _ResetDefaultValues();
-                return;
+                return false;
             }
 
             clsPersonEntity personInfo = new clsPersonEntity();
@@ -52,31 +52,35 @@ namespace DVLDPresentationLayer.User_Controls
             if(personInfo != null)
             {
                 _LoadData(personInfo);
+                return true;
             }
             else
             {
                 MessageBox.Show("Person not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 _ResetDefaultValues();
             }
+            return false;
         }   
-        public void LoadPersonInfoByNationalNo(string nationalNo)
+        public int LoadPersonInfoByNationalNo(string nationalNo)
         {
             if (string.IsNullOrEmpty(nationalNo))
             {
                 MessageBox.Show("Invalid National No.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 _ResetDefaultValues();
-                return;
+                return -1;
             }
             clsPersonEntity personInfo = clsPerson.FindByNationalNo(nationalNo);
             if (personInfo != null)
             {
                 _PersonId = personInfo.PersonID;
                 _LoadData(personInfo);
+                return personInfo.PersonID;
             }
             else
             {
                 MessageBox.Show("Person not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 _ResetDefaultValues();
+                return -1;
             }
         }
         private void _LoadData(clsPersonEntity personInfo)

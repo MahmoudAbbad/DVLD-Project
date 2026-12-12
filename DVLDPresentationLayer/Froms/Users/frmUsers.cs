@@ -19,7 +19,6 @@ namespace DVLD
         public frmUsers()
         {
             InitializeComponent();
-
         }
         private void _LoadDataToDataGridView()
         {
@@ -39,7 +38,7 @@ namespace DVLD
         }
         private void btnAddUser_Click(object sender, EventArgs e)
         {
-            frmAddEditUser frm = new frmAddEditUser();
+            frmAddEditUser frm = new frmAddEditUser(-1);
             frm.ShowDialog();
         }
 
@@ -198,6 +197,20 @@ namespace DVLD
         {
             frmChangePassword frm = new frmChangePassword((int)dvgListAllUsers.CurrentRow.Cells["UserID"].Value, false);
             frm.ShowDialog();
+        }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddEditUser frm = new frmAddEditUser((int)dvgListAllUsers.CurrentRow.Cells["UserID"].Value);
+            frm.ShowDialog();
+            _RefreshGrid();
+        }
+
+        private void addNewPersonToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddEditUser frm = new frmAddEditUser(-1);
+            frm.ShowDialog();
+            _RefreshGrid();
         }
     }
 }

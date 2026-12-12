@@ -14,7 +14,6 @@ using System.Windows.Forms;
 using DVLDPresentationLayer.GlobalLibraries;
 using DVLDLib;
 
-
 namespace DVLDPresentationLayer.User_Controls
 {
     public partial class cntrlAddEditPerson : UserControl
@@ -249,13 +248,13 @@ namespace DVLDPresentationLayer.User_Controls
 
                 if (_personInfo.PersonID == -1)
                 {
-                    person.Mode = clsPerson._enMode.AddPerson;
+                    person.Mode = clsPerson.enMode.AddPerson;
                     isNewPerson = true;
                 }
                 else
                 {
                     person.personInfo.PersonID = _personInfo.PersonID;
-                    person.Mode = clsPerson._enMode.UpdatePerson;
+                    person.Mode = clsPerson.enMode.UpdatePerson;
                 }
                 if (person.Save(_oldImage))
                 {

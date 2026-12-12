@@ -7,20 +7,20 @@ namespace DVLDBusinessLogicLayer
 {
     public class clsPerson
     {
-        public enum _enMode { AddPerson = 1, UpdatePerson = 2 };
+        public enum enMode { AddPerson = 1, UpdatePerson = 2 };
 
         public clsPersonEntity personInfo;
-        public _enMode Mode;
+        public enMode Mode;
 
         public clsPerson()
         {
             personInfo = new clsPersonEntity();
-            Mode = _enMode.AddPerson;
+            Mode = enMode.AddPerson;
         }
         public clsPerson(clsPersonEntity person)
         {
            personInfo = person;
-            Mode = _enMode.UpdatePerson;
+            Mode = enMode.UpdatePerson;
         }
 
         private int _AddPerson()
@@ -43,13 +43,13 @@ namespace DVLDBusinessLogicLayer
             
             bool IsSaved = false;
 
-            if (Mode == _enMode.AddPerson)
+            if (Mode == enMode.AddPerson)
             {
                 personInfo.PersonID = _AddPerson();
 
                 if (personInfo.PersonID != -1)
                 {
-                    Mode = _enMode.UpdatePerson;
+                    Mode = enMode.UpdatePerson;
                     IsSaved = true;
                 }
             }

@@ -193,7 +193,6 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(875, 768);
-            ControlBox = false;
             Controls.Add(btnSave);
             Controls.Add(btnClose);
             Controls.Add(pictureBox3);
@@ -207,6 +206,7 @@
             Controls.Add(label1);
             Controls.Add(cntrlShowUserInfo1);
             Name = "frmChangePassword";
+            ShowIcon = false;
             Text = "Change Password";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();

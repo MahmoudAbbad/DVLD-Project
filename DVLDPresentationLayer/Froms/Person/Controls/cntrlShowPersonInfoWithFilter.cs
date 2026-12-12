@@ -12,6 +12,8 @@ namespace DVLDPresentationLayer.Froms.Person.Controls
 {
     public partial class cntrlShowPersonInfoWithFilter : UserControl
     {
+        public delegate void PersonIdDelegate(int PersonID);
+        public event PersonIdDelegate OnPersonSelected;
         public cntrlShowPersonInfoWithFilter()
         {
             InitializeComponent();
@@ -44,11 +46,31 @@ namespace DVLDPresentationLayer.Froms.Person.Controls
         {
             if (cbFilter.SelectedIndex == 0)
             {
-                cntrlShowPersonInfo1.LoadPersonInfoByPersonId(tbSearchValue.Text.Trim().Length > 0 ? Convert.ToInt32(tbSearchValue.Text.Trim()) : -1);
+                if(cntrlShowPersonInfo1.LoadPersonInfoByPersonId(tbSearchValue.Text.Trim().Length > 0 ? Convert.ToInt32(tbSearchValue.Text.Trim()) : -1))
+                {
+                    OnPersonSelected?.Invoke(Convert.ToInt32(tbSearchValue.Text.Trim()));
+                }
             }
             else if (cbFilter.SelectedIndex == 1)
             {
-                cntrlShowPersonInfo1.LoadPersonInfoByNationalNo(tbSearchValue.Text.Trim());
+                int personId = cntrlShowPersonInfo1.LoadPersonInfoByNationalNo(tbSearchValue.Text.Trim());
+                if (personId != -1)
+                {
+                    OnPersonSelected?.Invoke(personId);
+                }
+            }
+        }
+
+        public void DisableFilter()
+        {
+            gbFilter.Enabled = false;
+        }
+
+        public void LoadPersonInfo(int personId)
+        {
+         if(personId> 0)
+            {
+                cntrlShowPersonInfo1.LoadPersonInfoByPersonId(personId);
             }
         }
     }
