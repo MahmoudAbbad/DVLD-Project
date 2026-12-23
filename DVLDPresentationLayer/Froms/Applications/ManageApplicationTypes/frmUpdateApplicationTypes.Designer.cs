@@ -110,7 +110,7 @@
             btnClose.Location = new Point(116, 213);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(106, 38);
-            btnClose.TabIndex = 18;
+            btnClose.TabIndex = 19;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = true;
             btnClose.Click += btnClose_Click;
@@ -124,7 +124,7 @@
             btnSave.Location = new Point(228, 213);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(106, 38);
-            btnSave.TabIndex = 19;
+            btnSave.TabIndex = 18;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = true;
             btnSave.Click += btnSave_Click;

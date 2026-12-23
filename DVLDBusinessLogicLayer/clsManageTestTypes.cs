@@ -13,5 +13,10 @@ namespace DVLDBusinessLogicLayer
         {
             return DVLDDataAccessLayer.Tests.clsManageTestTypes.GetTestTypes();
         }
+
+        public bool UpdateTestType(int testTypeID, string title, string description, decimal fees)
+        {
+            return DVLDDataAccessLayer.Tests.clsManageTestTypes.UpdateTestType(testTypeID, title, description, fees);
+        }
     }
 }

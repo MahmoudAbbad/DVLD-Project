@@ -28,15 +28,19 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmListTestTypes));
             btnClose = new Button();
             pictureBox1 = new PictureBox();
             dgvTestTypes = new DataGridView();
+            contextMenuStrip1 = new ContextMenuStrip(components);
+            editTestTypeToolStripMenuItem = new ToolStripMenuItem();
             label1 = new Label();
             lblResult = new Label();
             label2 = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvTestTypes).BeginInit();
+            contextMenuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // btnClose
@@ -56,7 +60,7 @@
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(331, 3);
+            pictureBox1.Location = new Point(323, 12);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(196, 145);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
@@ -69,18 +73,35 @@
             dgvTestTypes.AllowUserToDeleteRows = false;
             dgvTestTypes.BackgroundColor = Color.White;
             dgvTestTypes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvTestTypes.ContextMenuStrip = contextMenuStrip1;
             dgvTestTypes.Location = new Point(12, 233);
             dgvTestTypes.Name = "dgvTestTypes";
             dgvTestTypes.ReadOnly = true;
             dgvTestTypes.Size = new Size(794, 267);
             dgvTestTypes.TabIndex = 20;
             // 
+            // contextMenuStrip1
+            // 
+            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { editTestTypeToolStripMenuItem });
+            contextMenuStrip1.Name = "contextMenuStrip1";
+            contextMenuStrip1.Size = new Size(197, 64);
+            // 
+            // editTestTypeToolStripMenuItem
+            // 
+            editTestTypeToolStripMenuItem.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            editTestTypeToolStripMenuItem.Image = (Image)resources.GetObject("editTestTypeToolStripMenuItem.Image");
+            editTestTypeToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            editTestTypeToolStripMenuItem.Name = "editTestTypeToolStripMenuItem";
+            editTestTypeToolStripMenuItem.Size = new Size(196, 38);
+            editTestTypeToolStripMenuItem.Text = "Edit Test Type";
+            editTestTypeToolStripMenuItem.Click += editTestTypeToolStripMenuItem_Click;
+            // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Red;
-            label1.Location = new Point(285, 167);
+            label1.Location = new Point(270, 160);
             label1.Name = "label1";
             label1.Size = new Size(278, 40);
             label1.TabIndex = 21;
@@ -124,6 +145,7 @@
             Text = "List Test Types";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvTestTypes).EndInit();
+            contextMenuStrip1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -136,5 +158,7 @@
         private Label label1;
         private Label lblResult;
         private Label label2;
+        private ContextMenuStrip contextMenuStrip1;
+        private ToolStripMenuItem editTestTypeToolStripMenuItem;
     }
 }

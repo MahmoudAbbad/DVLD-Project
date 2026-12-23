@@ -39,5 +39,31 @@ namespace DVLDDataAccessLayer.Tests
 
             return dt;
         }
+
+        public static bool UpdateTestType(int testTypeID, string title, string description, decimal fees)
+        {
+            string query = "UPDATE [DVLD].[dbo].[TestTypes] SET [TestTypeTitle] = @Title, [TestTypeDescription] = @Description, [TestTypeFees] = @Fees WHERE [TestTypeID] = @TestTypeID";
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString))
+                {
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@TestTypeID", testTypeID);
+                        command.Parameters.AddWithValue("@Title", title);
+                        command.Parameters.AddWithValue("@Description", description);
+                        command.Parameters.AddWithValue("@Fees", fees);
+                        connection.Open();
+                        int rowsAffected = command.ExecuteNonQuery();
+                        return rowsAffected > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.ToString());
+                throw;
+            }
+        }
     }
 }

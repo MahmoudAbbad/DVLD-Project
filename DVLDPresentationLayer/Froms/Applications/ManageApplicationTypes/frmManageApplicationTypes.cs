@@ -41,7 +41,10 @@ namespace DVLDPresentationLayer.Froms.Applications
         private void editApplicationTypeToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (dataGridView1.CurrentRow == null)
+            {
+                MessageBox.Show("No Data to Edit.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
+            }
 
 
             int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value);
