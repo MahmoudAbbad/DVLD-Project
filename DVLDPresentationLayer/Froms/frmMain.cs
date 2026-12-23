@@ -3,6 +3,7 @@ using DVLDBusinessLogicLayer;
 using DVLDPresentationLayer.Froms;
 using DVLDPresentationLayer.Froms.Users;
 using DVLDPresentationLayer.Froms.Applications;
+using DVLDPresentationLayer.Froms.Tests;
 namespace DVLD
 {
     public partial class frmMain : Form
@@ -76,6 +77,12 @@ namespace DVLD
         private void manageApplicationTypesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmManageApplicationTypes frm = new frmManageApplicationTypes();
+            frm.ShowDialog();
+        }
+
+        private void manageTestTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListTestTypes frm = new frmListTestTypes();
             frm.ShowDialog();
         }
     }

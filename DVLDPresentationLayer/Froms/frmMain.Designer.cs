@@ -136,6 +136,7 @@
             manageTestTypesToolStripMenuItem.Name = "manageTestTypesToolStripMenuItem";
             manageTestTypesToolStripMenuItem.Size = new Size(309, 70);
             manageTestTypesToolStripMenuItem.Text = "Manage Test Types";
+            manageTestTypesToolStripMenuItem.Click += manageTestTypesToolStripMenuItem_Click;
             // 
             // peopleToolStripMenuItem
             // 
