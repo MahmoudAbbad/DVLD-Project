@@ -31,6 +31,13 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             menuStrip1 = new MenuStrip();
             applicatinonToolStripMenuItem = new ToolStripMenuItem();
+            drivingLicensesServicesToolStripMenuItem = new ToolStripMenuItem();
+            toolStripSeparator2 = new ToolStripSeparator();
+            manageApplicationToolStripMenuItem = new ToolStripMenuItem();
+            toolStripSeparator3 = new ToolStripSeparator();
+            detainLicensesToolStripMenuItem = new ToolStripMenuItem();
+            manageApplicationTypesToolStripMenuItem = new ToolStripMenuItem();
+            manageTestTypesToolStripMenuItem = new ToolStripMenuItem();
             peopleToolStripMenuItem = new ToolStripMenuItem();
             driversToolStripMenuItem = new ToolStripMenuItem();
             usersToolStripMenuItem = new ToolStripMenuItem();
@@ -61,6 +68,7 @@
             // 
             // applicatinonToolStripMenuItem
             // 
+            applicatinonToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { drivingLicensesServicesToolStripMenuItem, toolStripSeparator2, manageApplicationToolStripMenuItem, toolStripSeparator3, detainLicensesToolStripMenuItem, manageApplicationTypesToolStripMenuItem, manageTestTypesToolStripMenuItem });
             applicatinonToolStripMenuItem.Font = new Font("Segoe UI", 10F);
             applicatinonToolStripMenuItem.ForeColor = SystemColors.AppWorkspace;
             applicatinonToolStripMenuItem.Image = (Image)resources.GetObject("applicatinonToolStripMenuItem.Image");
@@ -71,6 +79,63 @@
             applicatinonToolStripMenuItem.Text = "Applications";
             applicatinonToolStripMenuItem.TextDirection = ToolStripTextDirection.Horizontal;
             applicatinonToolStripMenuItem.Click += applicatinonToolStripMenuItem_Click;
+            // 
+            // drivingLicensesServicesToolStripMenuItem
+            // 
+            drivingLicensesServicesToolStripMenuItem.Font = new Font("Segoe UI", 12F);
+            drivingLicensesServicesToolStripMenuItem.Image = (Image)resources.GetObject("drivingLicensesServicesToolStripMenuItem.Image");
+            drivingLicensesServicesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            drivingLicensesServicesToolStripMenuItem.Name = "drivingLicensesServicesToolStripMenuItem";
+            drivingLicensesServicesToolStripMenuItem.Size = new Size(309, 70);
+            drivingLicensesServicesToolStripMenuItem.Text = "Driving Licenses Services";
+            // 
+            // toolStripSeparator2
+            // 
+            toolStripSeparator2.Name = "toolStripSeparator2";
+            toolStripSeparator2.Size = new Size(306, 6);
+            // 
+            // manageApplicationToolStripMenuItem
+            // 
+            manageApplicationToolStripMenuItem.Font = new Font("Segoe UI", 12F);
+            manageApplicationToolStripMenuItem.Image = (Image)resources.GetObject("manageApplicationToolStripMenuItem.Image");
+            manageApplicationToolStripMenuItem.ImageAlign = ContentAlignment.MiddleLeft;
+            manageApplicationToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            manageApplicationToolStripMenuItem.Name = "manageApplicationToolStripMenuItem";
+            manageApplicationToolStripMenuItem.Size = new Size(309, 70);
+            manageApplicationToolStripMenuItem.Text = "Manage Application";
+            // 
+            // toolStripSeparator3
+            // 
+            toolStripSeparator3.Name = "toolStripSeparator3";
+            toolStripSeparator3.Size = new Size(306, 6);
+            // 
+            // detainLicensesToolStripMenuItem
+            // 
+            detainLicensesToolStripMenuItem.Font = new Font("Segoe UI", 12F);
+            detainLicensesToolStripMenuItem.Image = (Image)resources.GetObject("detainLicensesToolStripMenuItem.Image");
+            detainLicensesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            detainLicensesToolStripMenuItem.Name = "detainLicensesToolStripMenuItem";
+            detainLicensesToolStripMenuItem.Size = new Size(309, 70);
+            detainLicensesToolStripMenuItem.Text = "Detain Licenses";
+            // 
+            // manageApplicationTypesToolStripMenuItem
+            // 
+            manageApplicationTypesToolStripMenuItem.Font = new Font("Segoe UI", 12F);
+            manageApplicationTypesToolStripMenuItem.Image = (Image)resources.GetObject("manageApplicationTypesToolStripMenuItem.Image");
+            manageApplicationTypesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            manageApplicationTypesToolStripMenuItem.Name = "manageApplicationTypesToolStripMenuItem";
+            manageApplicationTypesToolStripMenuItem.Size = new Size(309, 70);
+            manageApplicationTypesToolStripMenuItem.Text = "Manage Application Types";
+            manageApplicationTypesToolStripMenuItem.Click += manageApplicationTypesToolStripMenuItem_Click;
+            // 
+            // manageTestTypesToolStripMenuItem
+            // 
+            manageTestTypesToolStripMenuItem.Font = new Font("Segoe UI", 12F);
+            manageTestTypesToolStripMenuItem.Image = (Image)resources.GetObject("manageTestTypesToolStripMenuItem.Image");
+            manageTestTypesToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            manageTestTypesToolStripMenuItem.Name = "manageTestTypesToolStripMenuItem";
+            manageTestTypesToolStripMenuItem.Size = new Size(309, 70);
+            manageTestTypesToolStripMenuItem.Text = "Manage Test Types";
             // 
             // peopleToolStripMenuItem
             // 
@@ -210,5 +275,12 @@
         private ToolStripMenuItem changePasswordToolStripMenuItem;
         private ToolStripSeparator toolStripSeparator1;
         private ToolStripMenuItem signOutToolStripMenuItem;
+        private ToolStripMenuItem drivingLicensesServicesToolStripMenuItem;
+        private ToolStripMenuItem manageApplicationToolStripMenuItem;
+        private ToolStripMenuItem detainLicensesToolStripMenuItem;
+        private ToolStripMenuItem manageApplicationTypesToolStripMenuItem;
+        private ToolStripMenuItem manageTestTypesToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparator2;
+        private ToolStripSeparator toolStripSeparator3;
     }
 }

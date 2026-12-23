@@ -2,6 +2,7 @@ using System;
 using DVLDBusinessLogicLayer;
 using DVLDPresentationLayer.Froms;
 using DVLDPresentationLayer.Froms.Users;
+using DVLDPresentationLayer.Froms.Applications;
 namespace DVLD
 {
     public partial class frmMain : Form
@@ -66,10 +67,16 @@ namespace DVLD
                 MessageBox.Show("Invalid User ID.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-        
+
             frmChangePassword frm = new frmChangePassword(userId, true);
             frm.ShowDialog();
 
+        }
+
+        private void manageApplicationTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageApplicationTypes frm = new frmManageApplicationTypes();
+            frm.ShowDialog();
         }
     }
 }
